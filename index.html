@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A* Algorithm Visualization</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>A* Pathfinding Algorithm Visualization</h1>
+            <p class="subtitle">Interactive grid-based pathfinding demonstration</p>
+        </header>
+
+        <div class="main-content">
+            <div class="controls-panel">
+                <div class="control-section">
+                    <h3>Controls</h3>
+                    <button id="startBtn" class="btn btn-primary">Start Search</button>
+                    <button id="clearPathBtn" class="btn btn-secondary">Clear Path</button>
+                    <button id="clearAllBtn" class="btn btn-danger">Clear All</button>
+                    <button id="generateMazeBtn" class="btn btn-info">Generate Maze</button>
+                </div>
+
+                <div class="control-section">
+                    <h3>Speed</h3>
+                    <input type="range" id="speedSlider" min="1" max="100" value="50" class="slider">
+                    <span id="speedValue">50ms</span>
+                </div>
+
+                <div class="control-section">
+                    <h3>Grid Size</h3>
+                    <input type="range" id="gridSizeSlider" min="10" max="50" value="25" class="slider">
+                    <span id="gridSizeValue">25x25</span>
+                </div>
+
+                <div class="control-section">
+                    <h3>Instructions</h3>
+                    <ul class="instructions">
+                        <li><span class="legend-item start"></span> <strong>Start</strong> - drag to move</li>
+                        <li><span class="legend-item end"></span> <strong>End</strong> - drag to move</li>
+                        <li><span class="legend-item wall"></span> Click & drag to draw <strong>Walls</strong></li>
+                        <li><span class="legend-item visited"></span> <strong>Visited</strong> nodes (explored)</li>
+                        <li><span class="legend-item path"></span> <strong>Shortest path</strong> found</li>
+                    </ul>
+                </div>
+
+                <div class="control-section stats">
+                    <h3>Statistics</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Nodes Visited:</span>
+                        <span id="nodesVisited" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Path Length:</span>
+                        <span id="pathLength" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Time Elapsed:</span>
+                        <span id="timeElapsed" class="stat-value">0ms</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-container">
+                <div id="grid"></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>A* Algorithm uses heuristics (Manhattan distance) to efficiently find the shortest path</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
